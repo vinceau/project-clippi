@@ -21,13 +21,13 @@ import { setupListeners } from "./listeners";
 // Prevent EPIPE errors on Linux when the stdout/stderr pipe is closed or has no
 // reader (e.g. when launched from a desktop entry). The failure is an 'error'
 // event on the stream, not a SIGPIPE signal.
-for (const stream of [process.stdout, process.stderr]) {
+[process.stdout, process.stderr].forEach((stream) => {
   stream.on("error", (err: NodeJS.ErrnoException) => {
     if (err.code !== "EPIPE") {
       throw err;
     }
   });
-}
+});
 
 class AppUpdater {
   constructor() {
